@@ -1,22 +1,18 @@
 # Unmute · 课堂同传
 
-把「听不清、跟不上」的英文授课课堂，变成**能读**的课堂。
+给英文授课课堂用的 Chrome / Edge 扩展。跟上老师讲话、回看刚才漏听的一段，或者在被问到时理清一句可以开口的回答。
 
-仓库名取的是那个按钮。课上没有重播键，但可以让它别再静音。
+Live English captions and Chinese translation for English-taught lectures, with rolling summaries and on-demand speaking prompts.
 
-英文原文实时上屏（不到 1 秒），中文翻译晚几秒跟上。老师向全班提问时，那段会被标出来，
-按一个键就给你一句能直接念出口的发言。浏览器扩展，装完点一下图标就能用。
+[安装扩展](#安装) · [English setup](#install) · [隐私说明](PRIVACY.md)
 
-A browser extension that puts real-time bilingual subtitles on screen during English-taught
-lectures. The English transcript lands within a second; the Chinese translation follows a few
-seconds later. When the lecturer puts a question to the room, press one key and you get something
-you can actually say out loud.
+![Unmute 界面，实时字幕在左侧，课堂小结在右侧](docs/screenshot.png)
 
-![许可 Non-Commercial](https://img.shields.io/badge/license-Non--Commercial-orange.svg)
-![Manifest V3](https://img.shields.io/badge/manifest-v3-brightgreen.svg)
-![仅 Edge / Chrome](https://img.shields.io/badge/browser-Edge%20%7C%20Chrome-orange.svg)
+## 课上怎么用
 
-![界面](docs/screenshot.png)
+- **跟上课堂** · 英文识别结果实时显示，中文翻译随后补到对应段落。字幕可以单独悬浮在课件上。
+- **准备发言** · 应用标记面向全班的提问。按 `A` 生成一段简短回应，按 `Shift+A` 展开。
+- **课后回顾** · 用滚动小结定位课堂内容，也可以导出 Markdown 或 Word。
 
 ---
 
@@ -110,8 +106,7 @@ rather than the room.
 
 ### Privacy
 
-The API key stays in the extension's own storage. Nothing is sent to any server other than the
-model endpoint you configure, and there is no analytics, no telemetry, no account.
+The extension stores the API key in its own browser storage and uses it to authenticate with your configured model endpoint. The extension has no analytics, telemetry or account system.
 
 Be aware, though: **both speech recognition and translation are online.** Recognition runs on the
 browser vendor's servers (Microsoft for Edge, Google for Chrome); translation runs on your model
@@ -268,8 +263,7 @@ revoked** — recipients of that version may still use it commercially.
 
 ### 隐私
 
-API Key 只存在扩展自己的存储里。除了你配置的模型端点，不向任何服务器发送任何东西；
-没有统计、没有埋点、没有账号。
+扩展把 API Key 保存在浏览器扩展存储中，并用它向你配置的模型端点认证。扩展没有统计、埋点或账号系统。
 
 但要知道：**识别和翻译都要联网**。语音识别走浏览器厂商的服务器（Edge 走微软、Chrome 走谷歌），
 翻译走你配的那个模型端点。也就是说课堂内容会到这两个地方。另外上课录音在有些地方是有规定的，
